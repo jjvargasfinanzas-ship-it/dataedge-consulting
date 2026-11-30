@@ -7,6 +7,12 @@
   "redirects": [
     { "source": "/_privado/:path*", "destination": "/?registro=plantilla#plantillas", "permanent": false },
     { "source": "/Plantillas/:path*", "destination": "/?registro=plantilla#plantillas", "permanent": false },
-    { "source": "/plantillas/:path*", "destination": "/?registro=plantilla#plantillas", "permanent": false }
+    { "source": "/plantillas/:path*", "destination": "/?registro=plantilla#plantillas", "permanent": false },
+    { "source": "/precios/:path*", "destination": "/#membership", "permanent": false },
+    { "source": "/blog/:path*", "destination": "/#blog", "permanent": false },
+    { "source": "/videos/:path*", "destination": "/#videos", "permanent": false },
+    { "source": "/contacto/:path*", "destination": "/#contacto", "permanent": false },
+    { "source": "/registro/:path*", "destination": "/?registro=plantilla#plantillas", "permanent": false },
+    { "source": "/tutoriales/:path*", "destination": "/#videos", "permanent": false }
   ]
 }

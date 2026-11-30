@@ -32,7 +32,8 @@
         header { background: var(--bg-dark); padding: .9rem 0; }
         header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
         header img { height: 32px; display: block; }
-        header a.back { color: var(--muted); text-decoration: none; font-size: .88rem; }
+        header a.back { color: var(--muted); text-decoration: none; font-size: .88rem; font-family: 'Inter', sans-serif; }
+        header nav { display: flex; align-items: center; gap: 1.15rem; flex-wrap: wrap; justify-content: flex-end; }
         .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: .8rem 1.6rem; border-radius: 10px; font-weight: 700; font-size: 1rem; text-decoration: none; border: 0; cursor: pointer; font-family: inherit; }
         .btn-green { background: linear-gradient(135deg, var(--green), var(--green-light)); color: #fff; box-shadow: 0 4px 18px rgba(10,143,92,.35); }
         .btn-ghost { background: transparent; color: var(--text-light); border: 1px solid rgba(255,255,255,.25); }
@@ -98,7 +99,10 @@
     <header>
         <div class="wrap">
             <a href="/" aria-label="Data Edge, ir al inicio"><img src="/logo-data-edge.svg" alt="Data Edge"></a>
-            <a class="back" href="/">Ver todas las plantillas →</a>
+            <nav aria-label="Secciones">
+                <a class="back" href="/">Inicio</a>
+                <a class="back" href="/">Ver todas las plantillas →</a>
+            </nav>
         </div>
     </header>
 
