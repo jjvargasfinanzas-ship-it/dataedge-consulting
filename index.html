@@ -763,6 +763,7 @@
         }
 
         .members-dashboard.show { display: block; }
+        .members-dashboard[hidden] { display: none !important; }
 
         .members-welcome {
             max-width: 1200px;
@@ -2294,7 +2295,7 @@
     </section>
 
     <!-- MEMBERS DASHBOARD -->
-    <div class="members-dashboard" id="membersDashboard">
+    <div class="members-dashboard" id="membersDashboard" hidden>
         <div class="members-welcome">
             <div>
                 <h2>Bienvenido/a <span id="memberName" class="member-name"></span></h2>
@@ -3096,6 +3097,13 @@
     </div>
 
     <script>
+        // El saludo de la cuenta queda oculto hasta confirmar una sesión.
+        // El atributo hidden lo mantiene así si este script tarda o no llega a correr.
+        (function () {
+            var dash = document.getElementById('membersDashboard');
+            if (dash) { dash.hidden = true; dash.classList.remove('show'); }
+        })();
+
         // SUPABASE CONFIG
         var SUPABASE_URL = 'https://fammwgjikfvfkydrhjfq.supabase.co';
         var SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZhbW13Z2ppa2Z2Zmt5ZHJoamZxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYxNzQ0MDIsImV4cCI6MjA5MTc1MDQwMn0.-ryWEneBxj9GBcjnb0KLgUT8cPOjcgu-tbSQE-BOAg8';
@@ -3356,21 +3364,28 @@
         async function loadProfile() {
             try {
                 const { data: { session } } = await supabaseClient.auth.getSession();
-                if (session) {
-                    currentUser = session.user;
+                // getSession solo lee lo guardado en el navegador. Un visitante sin sesión
+                // no entra aquí. Si hay un token, getUser lo confirma con el servidor:
+                // uno vencido o inválido no debe mostrar la cuenta como activa.
+                if (session && session.user) {
+                    const { data: userData, error: userError } = await supabaseClient.auth.getUser();
+                    if (!userError && userData && userData.user) {
+                        currentUser = userData.user;
 
-                    // Admin bypass — acceso total sin restricciones
-                    if ((currentUser.email || '').toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
-                        isAdmin = true;
-                        userPaid = true;
-                    } else {
-                        // Registrado = acceso gratis a plantillas básicas y simuladores
-                        userPaid = true;
+                        // Admin bypass — acceso total sin restricciones
+                        if ((currentUser.email || '').toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+                            isAdmin = true;
+                            userPaid = true;
+                        } else {
+                            // Registrado = acceso gratis a plantillas básicas y simuladores
+                            userPaid = true;
+                        }
                     }
                 }
                 updateNavUI();
             } catch (error) {
                 console.error('Error loading profile:', error);
+                try { hideMembersDashboard(); } catch (e) {}
             }
         }
 
@@ -3459,7 +3474,10 @@
 
         // SHOW MEMBERS DASHBOARD
         function showMembersDashboard() {
-            document.getElementById('membersDashboard').classList.add('show');
+            if (!currentUser) { hideMembersDashboard(); return; }
+            var dash = document.getElementById('membersDashboard');
+            dash.classList.add('show');
+            dash.hidden = false;
             document.getElementById('heroSection').classList.add('hidden');
             document.getElementById('paraQuienSection').classList.add('hidden');
             document.getElementById('plantillas').classList.add('hidden');
@@ -3488,7 +3506,9 @@
 
         // HIDE MEMBERS DASHBOARD
         function hideMembersDashboard() {
-            document.getElementById('membersDashboard').classList.remove('show');
+            var dash = document.getElementById('membersDashboard');
+            dash.hidden = true;
+            dash.classList.remove('show');
             document.getElementById('heroSection').classList.remove('hidden');
             document.getElementById('paraQuienSection').classList.remove('hidden');
             document.getElementById('plantillas').classList.remove('hidden');
