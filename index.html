@@ -1316,7 +1316,30 @@
             background: var(--bg-surface);
             border-top: 1px solid var(--border);
         }
-        .mobile-menu.open { display: block; }
+        .mobile-menu.open {
+            display: block;
+            /* El nav es sticky: sin scroll propio, el final del menú queda fuera de pantalla */
+            max-height: calc(100vh - 64px);
+            max-height: calc(100dvh - 64px);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+        }
+        .mobile-menu .mobile-auth,
+        .mobile-menu .mobile-user { border-bottom: 1px solid var(--border); }
+        .nav-mobile-actions { display: none; align-items: center; gap: .6rem; }
+        .btn-login-quick {
+            padding: .45rem .9rem;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text-light);
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: .85rem;
+            cursor: pointer;
+        }
+        @media (max-width: 1060px) { .nav-mobile-actions { display: flex; } }
         .mobile-menu ul {
             list-style: none;
             padding: 0.75rem 1.5rem;
@@ -2149,13 +2172,25 @@
                 <button class="btn-outline" id="loginBtn" onclick="openAuth('login')">Iniciar sesión</button>
                 <button class="btn-primary" id="signupBtn" onclick="openAuth('register')">Regístrate gratis</button>
             </div>
-            <!-- Hamburger mobile -->
-            <button class="hamburger" id="hamburgerBtn" onclick="toggleMobileMenu()" aria-label="Menú">
-                <span></span><span></span><span></span>
-            </button>
+            <!-- Acciones móviles: ingreso rápido + hamburguesa -->
+            <div class="nav-mobile-actions">
+                <button class="btn-login-quick" id="loginQuickBtn" onclick="closeMobileMenu();openAuth('login')">Ingresar</button>
+                <button class="hamburger" id="hamburgerBtn" onclick="toggleMobileMenu()" aria-label="Menú">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
         </div>
         <!-- Mobile Menu -->
         <div class="mobile-menu" id="mobileMenu">
+            <div class="mobile-user" id="mobileUserBox">
+                <div class="mobile-user-name">Sesión iniciada como <strong id="mobileUserName"></strong></div>
+                <button class="btn-outline-mobile" onclick="closeMobileMenu();goToProfile()">Mi perfil</button>
+                <button class="btn-signout-mobile" onclick="doSignOut()">Cerrar sesión</button>
+            </div>
+            <div class="mobile-auth" id="mobileAuthBtns">
+                <button class="btn-outline-mobile" onclick="openAuth('login');closeMobileMenu()">Iniciar sesión</button>
+                <button class="btn-primary-mobile" onclick="openAuth('register');closeMobileMenu()">Regístrate gratis</button>
+            </div>
             <ul>
                 <li><a href="/" onclick="closeMobileMenu()">Inicio</a></li>
             </ul>
@@ -2181,15 +2216,6 @@
             <div class="mobile-social">
                 <span>Síguenos</span>
                 <div class="social-links" data-social="icons" data-src="menu"></div>
-            </div>
-            <div class="mobile-user" id="mobileUserBox">
-                <div class="mobile-user-name">Sesión iniciada como <strong id="mobileUserName"></strong></div>
-                <button class="btn-outline-mobile" onclick="closeMobileMenu();goToProfile()">Mi perfil</button>
-                <button class="btn-signout-mobile" onclick="doSignOut()">Cerrar sesión</button>
-            </div>
-            <div class="mobile-auth" id="mobileAuthBtns">
-                <button class="btn-outline-mobile" onclick="openAuth('login');closeMobileMenu()">Iniciar sesión</button>
-                <button class="btn-primary-mobile" onclick="openAuth('register');closeMobileMenu()">Regístrate gratis</button>
             </div>
         </div>
     </nav>
@@ -3419,6 +3445,8 @@
             var mobileAuth = document.getElementById('mobileAuthBtns');
             var mobileUser = document.getElementById('mobileUserBox');
             if (mobileAuth) mobileAuth.style.display = currentUser ? 'none' : '';
+            var loginQuick = document.getElementById('loginQuickBtn');
+            if (loginQuick) loginQuick.style.display = currentUser ? 'none' : '';
             if (mobileUser) mobileUser.classList.toggle('show', !!currentUser);
             if (currentUser && document.getElementById('mobileUserName')) {
                 document.getElementById('mobileUserName').textContent = currentUser.user_metadata?.name || currentUser.email || 'Usuario';
