@@ -1758,6 +1758,14 @@
             border-radius: var(--radius-md);
             margin: 1.5rem 0;
         }
+        /* Short de YouTube dentro del artículo */
+        .article-video { margin: 2rem auto 2.25rem; max-width: 340px; text-align: center; }
+        .article-video.largo { max-width: 100%; }
+        .article-video-frame { position: relative; aspect-ratio: 9 / 16; border-radius: var(--radius-md); overflow: hidden; background: #0c1628; box-shadow: var(--shadow-lg); }
+        .article-video.largo .article-video-frame { aspect-ratio: 16 / 9; }
+        .article-video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+        .article-video-cap { margin-top: .7rem; font-size: .9rem; color: var(--text-muted); line-height: 1.5; }
+        .article-video-cap a { color: var(--accent-blue); }
         .article-footer {
             margin-top: 3.5rem;
             padding: 1.5rem 0;
@@ -4191,6 +4199,34 @@
             window.location.hash = '#/articulo/' + slug;
         }
 
+        // Short de YouTube por artículo (slug -> video). Se inserta antes del primer subtítulo.
+        var ARTICULO_SHORTS = {
+            'para-cuantos-dias-te-alcanza-la-caja': { id: 'NIcYGfJ8REI', formato: 'short', titulo: '¿Para cuántos días te alcanza la caja? Calcúlalo en 1 minuto' },
+            'presupuesto-vs-real-revision-mensual': { id: 'SOYEiFm1OmE', formato: 'short', titulo: 'Cómo armar tu presupuesto 2027 mes a mes' },
+            'cuanto-vale-tu-empresa':               { id: 'DVPr7Dqm6pU', formato: 'short', titulo: 'Tu empresa vale por la caja que genera' },
+            'presupuesto-2027-errores-comunes':     { id: 'dgpR9KOE_J8', formato: 'short', titulo: 'No divida su presupuesto entre 12' },
+            'senales-mejores-herramientas-financieras': { id: '3A2xWTal4kc', formato: 'largo', titulo: '¿Tu empresa decide con cifras que no cuadran?' }
+        };
+
+        function insertarShortArticulo(container, slug) {
+            var v = ARTICULO_SHORTS[slug];
+            var body = container.querySelector('.article-body');
+            if (!v || !body || body.querySelector('.article-video')) return;
+            var ytUrl = v.formato === 'short' ? 'https://www.youtube.com/shorts/' + v.id : 'https://youtu.be/' + v.id;
+            var box = document.createElement('figure');
+            box.className = 'article-video' + (v.formato === 'short' ? '' : ' largo');
+            box.innerHTML =
+                '<div class="article-video-frame">' +
+                    '<iframe src="https://www.youtube-nocookie.com/embed/' + escBlog(v.id) + '?rel=0&modestbranding=1" title="' + escBlog(v.titulo) + '" loading="lazy" ' +
+                    'allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>' +
+                '</div>' +
+                '<figcaption class="article-video-cap">El tema en un minuto. ' +
+                    '<a href="' + ytUrl + '" target="_blank" rel="noopener" data-social-click="youtube" data-src="articulo">Ver en YouTube</a>' +
+                '</figcaption>';
+            var h2 = body.querySelector('h2');
+            if (h2) body.insertBefore(box, h2); else body.appendChild(box);
+        }
+
         // Renderizar artículo individual (overlay full-page)
         async function showArticleView(slug) {
             const view = document.getElementById('articleView');
@@ -4231,6 +4267,7 @@
                         '<span>Publicado el ' + fmtFechaBlog(data.fecha_publicacion) + '</span>' +
                         '<a class="article-back" onclick="hideArticleView()" style="margin:0">← Ver más publicaciones</a>' +
                     '</div>';
+                insertarShortArticulo(container, data.slug);
                 // Incrementar vistas
                 supabaseClient.rpc('incrementar_vistas_articulo', { p_slug: decoded }).then(function(){}).catch(function(){});
                 // Título de la pestaña
