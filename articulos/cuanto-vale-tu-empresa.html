@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Cuánto vale tu empresa? Una forma sencilla de estimarlo | Data Edge</title>
+    <meta name="description" content="Tu empresa vale por la caja que puede generar en los próximos años. Así funciona el flujo de caja descontado, explicado sin fórmulas.">
+    <link rel="canonical" href="https://dataedgeco.vercel.app/articulos/cuanto-vale-tu-empresa.html">
+    <meta property="og:title" content="¿Cuánto vale tu empresa? Una forma sencilla de estimarlo">
+    <meta property="og:description" content="Tu empresa vale por la caja que puede generar en los próximos años. Así funciona el flujo de caja descontado, explicado sin fórmulas.">
+    <meta property="og:url" content="https://dataedgeco.vercel.app/articulos/cuanto-vale-tu-empresa.html">
+    <meta property="og:image" content="https://dataedgeco.vercel.app/media/dataedge-promo-poster.jpg">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#1c2b44">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="/meta-pixel.js"></script>
+    <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <style>
+        :root { --bg-dark:#1c2b44; --bg-surface:#243356; --accent:#4a8de8; --accent-light:#82b8f8; --gold:#d4a84e; --green:#0ea572; --green-light:#1dc98a; --light-bg:#f0f4fb; --text-dark:#1a2235; --text-light:#e8eef8; --muted:#8fa8cc; --gray:#6b7f9e; --border-light:#dde5f0; }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Inter',sans-serif; color:var(--text-dark); background:var(--light-bg); line-height:1.7; -webkit-font-smoothing:antialiased; }
+        h1, h2, h3 { font-family:'Playfair Display',serif; line-height:1.25; }
+        a { color:inherit; }
+        .wrap { max-width:1080px; margin:0 auto; padding:0 1.25rem; }
+        header { background:var(--bg-dark); padding:.9rem 0; }
+        header .wrap { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+        header img { height:32px; display:block; }
+        header nav { display:flex; gap:1.15rem; flex-wrap:wrap; justify-content:flex-end; }
+        header nav a { color:var(--muted); text-decoration:none; font-size:.88rem; }
+        .hero { background:var(--bg-dark); color:var(--text-light); padding:2.75rem 0 3.25rem; }
+        .hero .wrap { max-width:760px; }
+        .eyebrow { display:inline-block; font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--bg-dark); background:var(--gold); padding:.3rem .7rem; border-radius:999px; margin-bottom:1rem; }
+        .hero h1 { font-size:2.3rem; color:#fff; margin-bottom:1rem; }
+        .hero p { color:var(--muted); font-size:1.08rem; }
+        .hero .by { font-size:.88rem; margin-top:1rem; }
+        article { max-width:760px; margin:0 auto; padding:2.5rem 1.25rem 1rem; font-size:1.06rem; }
+        article p, article ul, article ol { margin-bottom:1.15rem; }
+        article ul, article ol { padding-left:1.4rem; }
+        article li { margin-bottom:.45rem; }
+        article h2 { font-size:1.6rem; margin:2.1rem 0 .8rem; color:var(--bg-dark); }
+        article h3 { font-size:1.2rem; margin:1.5rem 0 .5rem; color:var(--bg-surface); }
+        article a { color:var(--accent); font-weight:600; }
+        .cta { max-width:760px; margin:1.5rem auto 3rem; padding:0 1.25rem; }
+        .cta .box { background:var(--bg-dark); color:var(--text-light); border-radius:16px; padding:2rem; text-align:center; }
+        .cta h2 { font-size:1.5rem; color:#fff; margin-bottom:.6rem; }
+        .cta p { color:var(--muted); margin-bottom:1.3rem; }
+        .btn { display:inline-flex; align-items:center; justify-content:center; min-height:50px; padding:.8rem 1.6rem; border-radius:10px; font-weight:700; font-size:1rem; text-decoration:none; background:linear-gradient(135deg,var(--green),var(--green-light)); color:#fff; box-shadow:0 4px 18px rgba(10,143,92,.35); }
+        .share { max-width:760px; margin:0 auto 3rem; padding:0 1.25rem; font-size:.92rem; color:var(--gray); }
+        .share a { margin-right:1rem; color:var(--accent); font-weight:600; text-decoration:none; }
+        .list { max-width:760px; margin:0 auto; padding:2.5rem 1.25rem 3rem; display:grid; gap:1.1rem; }
+        .card { display:block; background:#fff; border:1px solid var(--border-light); border-radius:14px; padding:1.4rem 1.5rem; text-decoration:none; transition:transform .15s; }
+        .card:hover { transform:translateY(-2px); }
+        .card small { color:var(--gold); font-weight:700; text-transform:uppercase; letter-spacing:.08em; font-size:.72rem; }
+        .card h2 { font-size:1.3rem; margin:.35rem 0 .45rem; color:var(--bg-dark); }
+        .card p { color:var(--gray); font-size:.96rem; }
+        footer { background:var(--bg-dark); color:var(--muted); text-align:center; padding:2rem 1.25rem; font-size:.88rem; }
+        footer p + p { margin-top:.4rem; }
+        @media (max-width:640px) { .hero h1 { font-size:1.75rem; } article h2 { font-size:1.35rem; } }
+    </style>
+</head>
+<body>
+    <header><div class="wrap"><a href="/" aria-label="Data Edge, ir al inicio"><img src="/logo-data-edge.svg" alt="Data Edge"></a><nav aria-label="Secciones"><a href="/">Inicio</a><a href="/articulos/">Artículos</a><a href="/?registro=plantilla#plantillas">Plantillas gratis</a></nav></div></header>
+    <section class="hero"><div class="wrap"><span class="eyebrow">Valoración</span><h1>¿Cuánto vale tu empresa? Una forma sencilla de estimarlo</h1><p>Tu empresa vale por la caja que puede generar en los próximos años. Así funciona el flujo de caja descontado, explicado sin fórmulas.</p><p class="by">Equipo Data Edge</p></div></section>
+    <article>
+<p>Tarde o temprano, todo dueño de empresa se hace esta pregunta: <strong>¿cuánto vale mi negocio?</strong> Puede ser porque llega un socio interesado, porque piensas vender una parte, porque buscas financiación o, simplemente, porque quieres saber si lo que construiste está creciendo en valor.</p>
+<p>Hay varias formas de responderla. Una de las más usadas en finanzas es el <strong>flujo de caja descontado</strong>. El nombre suena técnico, pero la idea detrás es sencilla.</p>
+<h2>La idea: tu empresa vale por la caja que puede generar</h2>
+<p>Una empresa no vale por lo que vende ni por los activos que tiene en el balance. Vale, sobre todo, por la caja que puede generar en los próximos años. Dos negocios con las mismas ventas pueden valer muy distinto si uno convierte esas ventas en caja y el otro no.</p>
+<p>Por eso, para valorar tu empresa, primero tienes que proyectarla.</p>
+<h2>Paso 1: proyecta la caja</h2>
+<p>Estima cuánta caja te quedará cada año, después de pagar los gastos y las inversiones que el negocio necesita para seguir funcionando. Un buen punto de partida es tu presupuesto:</p>
+<ul>
+<li><strong>Empieza por las ventas:</strong> estima cuánto esperas vender cada mes, partiendo de lo que vendiste de verdad este año.</li>
+<li><strong>Luego, los gastos:</strong> resta todos los costos y gastos del año, y lo que tengas que invertir en equipos, inventario o tecnología.</li>
+<li><strong>Repite para los años siguientes</strong>, con supuestos que puedas explicar: cuánto crecen las ventas, cómo se mueven los costos.</li>
+</ul>
+<h2>Paso 2: tráela a hoy</h2>
+<p>Un peso que recibirás dentro de unos años vale menos que un peso que tienes hoy. Hay inflación, hay riesgo de que las cosas no salgan como planeaste y hay otras inversiones en las que podrías poner ese dinero. Por eso la caja futura se <strong>descuenta</strong>: se convierte a su valor de hoy usando una tasa que refleja ese riesgo y ese costo de oportunidad.</p>
+<p>Mientras más riesgoso es el negocio, más alta es la tasa y menos vale hoy esa caja futura.</p>
+<h2>Paso 3: súmala</h2>
+<p>La suma de toda esa caja traída a hoy es una estimación del valor de tu empresa. En una valoración completa se agregan otros elementos, como el valor que el negocio sigue generando después de los años que proyectaste, pero la lógica es la misma: caja futura, ajustada por tiempo y riesgo.</p>
+<h2>Es una estimación, no un precio</h2>
+<p>Conviene tenerlo claro: el resultado no es un precio exacto ni una cifra que alguien esté obligado a pagar. Es una estimación que depende de tus supuestos. Si cambias la proyección de ventas o la tasa de descuento, el valor cambia.</p>
+<p>Su utilidad está en otra parte: te ayuda a <strong>decidir con más información</strong>. Te muestra qué mueve el valor de tu empresa (crecer en ventas, mejorar el margen, cobrar más rápido, invertir mejor) y te da una base seria para conversar con un socio, un inversionista o un banco.</p>
+<h2>Lo que puedes hacer desde ya</h2>
+<ul>
+<li>Mide tu caja cada mes: sin ese historial, cualquier proyección es una suposición.</li>
+<li>Arma un presupuesto realista para el próximo año, partiendo de lo que vendiste de verdad.</li>
+<li>Escribe tus supuestos en un solo lugar, para poder explicarlos y ajustarlos.</li>
+</ul>
+    </article>
+    <section class="cta"><div class="box"><h2>Prueba los simuladores financieros gratis</h2><p>Regístrate con tu correo y usa los simuladores de Data Edge para tus propios números.</p><a class="btn" data-cta="cuanto-vale-tu-empresa" href="/?utm_source=blog&utm_medium=articulo&utm_campaign=cuanto-vale-tu-empresa#simuladores">Regístrate gratis y usa los simuladores →</a></div></section>
+    <div class="share">Compartir: <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://dataedgeco.vercel.app/articulos/cuanto-vale-tu-empresa.html" target="_blank" rel="noopener">LinkedIn</a><a href="https://wa.me/?text=%C2%BFCu%C3%A1nto%20vale%20tu%20empresa%3F%20Una%20forma%20sencilla%20de%20estimarlo%20https%3A//dataedgeco.vercel.app/articulos/cuanto-vale-tu-empresa.html" target="_blank" rel="noopener">WhatsApp</a><a href="/articulos/">Ver más artículos</a></div>
+    <footer><p>Convertir datos en decisiones y decisiones en resultados.</p><p>&copy; 2026 Data Edge Consulting · <a href="/">Inicio</a> · <a href="/privacidad.html">Política de privacidad</a></p></footer>
+    <script>
+function track(evento, datos) { try { if (window.va) window.va('event', { name: evento, data: datos || {} }); } catch (e) {} try { if (window.dePixel) dePixel(evento, datos || {}, true); } catch (e) {} }
+document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-cta]'); if (a) track('ClicRegistroArticulo', { articulo: a.getAttribute('data-cta') }); });
+</script>
+</body>
+</html>
